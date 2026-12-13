@@ -39,3 +39,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Release packages
+dist/

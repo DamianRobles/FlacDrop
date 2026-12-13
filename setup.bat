@@ -1,7 +1,7 @@
 @echo off
 setlocal
 echo ============================================
-echo   FLAC to MP3 Converter - Configuracion
+echo   FLAC / OPUS to MP3 Converter - Configuracion
 echo ============================================
 echo.
 

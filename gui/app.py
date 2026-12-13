@@ -32,7 +32,7 @@ class App(tk.Tk):
         self._total_files = 0
         self._conversion_inputs = []
 
-        self.title("FLAC → MP3 Converter")
+        self.title("FLAC / OPUS → MP3 Converter")
         self.geometry("860x660")
         self.minsize(700, 500)
 
@@ -153,7 +153,7 @@ class App(tk.Tk):
             self.file_tree.insert(
                 "",
                 "end",
-                text="No se encontraron archivos FLAC en la carpeta Input/",
+                text="No se encontraron archivos FLAC u OPUS en la carpeta Input/",
                 values=("",),
             )
             self.file_tree.disable_checkboxes()
@@ -334,8 +334,8 @@ class App(tk.Tk):
 
         return "\n".join(lines)
 
-    def _build_output_path(self, flac_path: Path) -> Path:
-        relative = Path(flac_path).resolve().relative_to(self.input_dir)
+    def _build_output_path(self, input_path: Path) -> Path:
+        relative = Path(input_path).resolve().relative_to(self.input_dir)
         return self.output_dir / relative.with_suffix(".mp3")
 
     def _update_selection_count(self) -> None:

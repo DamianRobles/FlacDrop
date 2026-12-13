@@ -104,6 +104,10 @@ class Converter:
         out.parent.mkdir(parents=True, exist_ok=True)
         duration = self._get_duration(inp)
 
+        # En OPUS (contenedor Ogg) las etiquetas viven en el stream de audio,
+        # no en el contenedor como en FLAC.
+        metadata_source = "0:s:a:0" if inp.suffix.lower() == ".opus" else "0"
+
         cmd = [
             str(self.ffmpeg),
             "-y",
@@ -120,7 +124,7 @@ class Converter:
             "-c:v",
             "copy",
             "-map_metadata",
-            "0",
+            metadata_source,
             "-id3v2_version",
             "3",
             "-progress",

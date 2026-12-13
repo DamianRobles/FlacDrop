@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 echo "============================================"
-echo "  FLAC to MP3 Converter - Configuracion"
+echo "  FLAC / OPUS to MP3 Converter - Configuracion"
 echo "============================================"
 echo ""
 
