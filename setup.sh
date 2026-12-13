@@ -1,5 +1,8 @@
 #!/bin/bash
 set -e
+# Trabaja siempre en la carpeta del script, se ejecute desde donde se ejecute.
+cd "$(dirname "$0")"
+
 echo "============================================"
 echo "  FLAC / OPUS to MP3 Converter - Configuracion"
 echo "============================================"
@@ -10,9 +13,22 @@ if ! command -v python3 &>/dev/null; then
     exit 1
 fi
 
-if [ ! -d ".venv" ]; then
+if ! python3 -c "import tkinter" &>/dev/null; then
+    echo "ERROR: Falta Tkinter, necesario para la ventana del programa."
+    echo "En Debian/Ubuntu/Mint: sudo apt install python3-tk"
+    exit 1
+fi
+
+# Un intento fallido puede dejar .venv a medias, por eso no basta con que exista la carpeta.
+if [ ! -f ".venv/bin/activate" ] || ! .venv/bin/python -c "" &>/dev/null; then
     echo "Creando entorno virtual..."
-    python3 -m venv .venv
+    if ! python3 -m venv --clear .venv; then
+        echo ""
+        echo "ERROR: No se pudo crear el entorno virtual."
+        echo "En Debian/Ubuntu/Mint: sudo apt install python3-venv"
+        echo "Si dice permiso denegado (se ejecuto antes con sudo): sudo rm -rf .venv"
+        exit 1
+    fi
 fi
 
 echo "Instalando dependencias..."

@@ -68,6 +68,12 @@ chmod +x setup.sh run.sh
 ./setup.sh
 ```
 
+Run it from the FlacDrop folder as `./setup.sh`, without `sudo`. On Debian, Ubuntu or Mint, install these system packages first:
+
+```bash
+sudo apt install python3-venv python3-tk
+```
+
 ---
 
 ## ▶️ Usage
