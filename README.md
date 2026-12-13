@@ -2,7 +2,7 @@
 
 # 🎵 FlacDrop
 
-**Local FLAC to MP3 converter at 320kbps with a simple GUI.**
+**Local FLAC and OPUS to MP3 converter at 320kbps with a simple GUI.**
 
 ![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey?style=flat-square)
@@ -13,14 +13,14 @@
 
 ---
 
-FlacDrop converts your FLAC music library to MP3 at 320 kbps — locally, with no internet required and no accounts. Drop your files into the `Input/` folder, pick what to convert, and get your MP3s in `Output/`. FFmpeg is bundled, so there's nothing extra to install.
+FlacDrop converts your FLAC and OPUS music library to MP3 at 320 kbps — locally, with no internet required and no accounts. Drop your files into the `Input/` folder, pick what to convert, and get your MP3s in `Output/`. FFmpeg is bundled, so there's nothing extra to install.
 
 ## ✨ Features
 
 - 🎛️ **320 kbps MP3** output via the LAME encoder
 - 🏷️ **Preserves metadata** — title, artist, album, track number, year, and more
-- 🖼️ **Preserves cover art** embedded in the original FLAC
-- 📁 **Mirrors folder structure** — `Input/Artist/Album/song.flac` → `Output/Artist/Album/song.mp3`
+- 🖼️ **Preserves cover art** embedded in the original file
+- 📁 **Mirrors folder structure** — `Input/Artist/Album/song.flac` → `Output/Artist/Album/song.mp3` (same for `.opus`)
 - ☑️ **Selective conversion** — choose individual songs or entire folders
 - 📊 **Real-time progress** — two progress bars (current file + overall) with estimated time remaining
 - ⛔ **Cancellable** — stop the conversion at any moment; no partial files left behind
@@ -81,7 +81,7 @@ run.bat          # Windows
 
 **2. Add your music**
 
-Copy your FLAC files (or folders containing them) into the `Input/` folder.
+Copy your FLAC or OPUS files (or folders containing them) into the `Input/` folder.
 
 ```
 Input/
@@ -89,7 +89,7 @@ Input/
 │   └── Random Access Memories/
 │       ├── 01 - Get Lucky.flac
 │       └── 02 - Instant Crush.flac
-└── some_single.flac
+└── some_single.opus
 ```
 
 **3. Select and convert**
@@ -117,7 +117,7 @@ Output/
 
 ```
 FlacDrop/
-├── Input/               ← Place your FLAC files here
+├── Input/               ← Place your FLAC / OPUS files here
 ├── Output/              ← Converted MP3s appear here
 ├── bin/
 │   ├── windows/         ← ffmpeg.exe, ffprobe.exe (downloaded by setup)
@@ -140,7 +140,8 @@ FlacDrop/
 ## 📋 Notes
 
 - Files that already exist in `Output/` are **skipped**, never overwritten. A summary of skipped files is shown at the end.
-- If a file fails to convert (e.g. corrupted FLAC), FlacDrop logs the error and **continues** with the rest.
+- `song.flac` and `song.opus` in the same folder share the output name `song.mp3`: only the first one is converted and the other is reported as skipped.
+- If a file fails to convert (e.g. a corrupted file), FlacDrop logs the error and **continues** with the rest.
 - Cancelling mid-conversion cleans up any partial MP3 files automatically.
 - The app runs entirely offline after setup. No telemetry, no cloud.
 
